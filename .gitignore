@@ -1,0 +1,4 @@
+data/
+work/
+figs/*.png
+__pycache__/
