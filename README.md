@@ -2,6 +2,10 @@
 
 Code for my COMS W4762 (Machine Learning for Functional Genomics) final project. The models predict the effect of CDK4 knockout (DepMap Chronos score) from gene expression, copy number, mutations and STRING protein interactions. Every model is tested on unseen patients (210 lines) and on breast cancer, a lineage held out from training (50 lines).
 
+## AI use
+
+I used Claude (Anthropic), an AI assistant, in this project. Claude helped me brainstorm the approach and analyses, helped write the code, and pushed the code to this repository. It also drafted parts of the report and reviewed and edited the full text to make it clearer and flow better.
+
 ## Setup
 
 ```bash
