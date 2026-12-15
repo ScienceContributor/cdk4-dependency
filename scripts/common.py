@@ -30,6 +30,7 @@ def load():
     cn = pd.read_pickle(W + 'cn.pkl').loc[ids]
     dam = pd.read_pickle(W + 'dam.pkl').loc[ids]
     geno = pd.DataFrame({
+        'CN_CDK4': np.log2(cn['CDK4'] + 1),
         'CN_CCND1': np.log2(cn['CCND1'] + 1),
         'CN_RB1': np.log2(cn['RB1'] + 1),
         'CN_CDKN2A': np.log2(cn['CDKN2A'] + 1),

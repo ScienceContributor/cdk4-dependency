@@ -78,10 +78,11 @@ for v in ['self', 'shuffled', 'string', 'shuffled_sep', 'string_sep']:
     ax.plot(ep, cvs[v], color=col[v], lw=1.4 if v != 'self' else 1.2, ls=ls, label=names[v])
 ridge = json.load(open(W + 'ridge_check.json'))
 ax.axhline(lasso_cv, color=DARK, lw=0.8, ls=(0, (1, 1.5)))
-ax.text(ep[-1], lasso_cv - 0.0012, 'lasso', ha='right', va='top', fontsize=6.5, color=DARK)
+ax.text(ep[-1], lasso_cv - 0.0012, 'lasso', ha='right', va='top', fontsize=7.5, color=DARK)
 ax.axhline(ridge['cv_mse'], color=MID, lw=0.8, ls=(0, (1, 1.5)))
-ax.text(ep[-1], ridge['cv_mse'] - 0.0012, 'ridge', ha='right', va='top', fontsize=6.5, color=MID)
+ax.text(ep[-1], ridge['cv_mse'] - 0.0012, 'ridge', ha='right', va='top', fontsize=7.5, color=MID)
 ax.set_xlabel('Epoch'); ax.set_ylabel('Validation MSE (mean of 3 folds)')
+ax.set_xticks([100, 200, 300, 400, 500])
 ax.set_title('A   Cross-validation', loc='left', fontsize=8)
 lo = min(c.min() for c in cvs.values()); ax.set_ylim(lasso_cv - 0.008, max(c[3:].max() for c in cvs.values()) + 0.005)
 ax.grid(color=LIGHT, lw=0.6); ax.set_axisbelow(True)
@@ -96,11 +97,11 @@ for k, (sname, ids, title) in enumerate([('test', te, 'B   $R^2$, test 1 (new pa
         ax.scatter([j], [metrics(y[ids], ens[v][ids])['R2']], s=34, color=col[v], edgecolor='white', linewidth=0.8, zorder=3)
     lz = metrics(y[ids], P.loc[ids, '5,000-gene lasso'])['R2']
     ax.axhline(lz, color=DARK, lw=0.8, ls=(0, (1, 1.5)))
-    ax.text(len(order) - 0.5, lz, 'lasso', ha='right', va='bottom', fontsize=6.5, color=DARK)
+    ax.text(len(order) - 0.5, lz, 'lasso', ha='right', va='bottom', fontsize=7.5, color=DARK)
     rz = ridge[sname]['R2']
     ax.axhline(rz, color=MID, lw=0.8, ls=(0, (1, 1.5)))
-    ax.text(len(order) - 0.5, rz, 'ridge', ha='right', va='bottom', fontsize=6.5, color=MID)
-    ax.set_xticks(range(len(order))); ax.set_xticklabels(xl, fontsize=6.5)
+    ax.text(len(order) - 0.5, rz, 'ridge', ha='right', va='bottom', fontsize=7.5, color=MID)
+    ax.set_xticks(range(len(order))); ax.set_xticklabels(xl, fontsize=7.5)
     ax.set_xlim(-0.5, len(order) - 0.5)
     ax.set_title(title, loc='left', fontsize=8)
     ax.grid(axis='y', color=LIGHT, lw=0.6); ax.set_axisbelow(True)
@@ -109,6 +110,6 @@ h = [Line2D([], [], color=BLUE, lw=1.4, label='STRING'), Line2D([], [], color=OR
      Line2D([], [], color=GRAY, lw=1.2, label='Self-loops'), Line2D([], [], color=MID, lw=1.2, ls=(0, (3, 1.5)), label='Separate variant'),
      Line2D([], [], marker='o', ls='', color=MID, markersize=5, label='Averaged prediction'),
      Line2D([], [], marker='o', ls='', color=MID, alpha=0.45, markersize=3, label='Single seed or shuffle')]
-fig.legend(handles=h, loc='lower center', ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.1), fontsize=6.5, handlelength=1.6)
+fig.legend(handles=h, loc='lower center', ncol=6, frameon=False, bbox_to_anchor=(0.5, -0.1), fontsize=7.5, handlelength=1.6)
 fig.tight_layout(w_pad=1.0)
 fig.savefig('figs/fig_graph.pdf'); fig.savefig('figs/fig_graph.png', dpi=200)

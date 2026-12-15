@@ -25,14 +25,14 @@ top = st[st.full_coef != 0].sort_values('freq', ascending=False).head(24)[::-1]
 col = [BLUE if g in cellcycle else ORANGE if g in region else GRAY for g in top.index]
 ax.barh(np.arange(len(top)), top.freq, color=col, height=0.72, edgecolor='white', linewidth=0.6)
 ax.set_yticks(np.arange(len(top)))
-ax.set_yticklabels([f'{g} {"+" if s > 0 else "−"}' for g, s in zip(top.index, top.full_coef)], fontsize=6.2)
+ax.set_yticklabels([f'{g} {"+" if s > 0 else "−"}' for g, s in zip(top.index, top.full_coef)], fontsize=7.2)
 ax.tick_params(axis='y', length=0)
 ax.set_xlim(0, 1.5); ax.set_xticks([0, 0.5, 1.0]); ax.set_xlabel('Selection frequency\n(100 bootstrap refits)')
 ax.spines['bottom'].set_bounds(0, 1.0)
 ax.grid(axis='x', color=LIGHT, lw=0.6); ax.set_axisbelow(True)
 ax.set_title('A   Lasso genes', loc='left', fontsize=8)
 ax.legend(handles=[Patch(color=BLUE, label='G1/S regulator'), Patch(color=ORANGE, label='12q13–15'), Patch(color=GRAY, label='Other')],
-          loc='lower right', bbox_to_anchor=(1.03, -0.01), ncol=1, frameon=False, fontsize=6.0, handlelength=0.9, handletextpad=0.3, borderpad=0.3)
+          loc='lower right', bbox_to_anchor=(1.03, -0.01), ncol=1, frameon=False, fontsize=7.0, handlelength=0.9, handletextpad=0.3, borderpad=0.3)
 
 # B: CDK4 copy number vs dependency (training)
 ax = fig.add_subplot(gs[1])
@@ -44,7 +44,7 @@ ax.scatter(xcn[amp], y[tr][amp], s=16, color=ORANGE, edgecolor='white', linewidt
 ax.axhline(DEP_THRESH, color=MID, lw=0.7, ls=(0, (3, 2)))
 ax.set_xlabel('CDK4 copy number, log$_2$(relative CN + 1)'); ax.set_ylabel('CDK4 gene effect (Chronos)')
 ax.set_title('B   Training lines', loc='left', fontsize=8)
-ax.legend(loc='lower right', frameon=False, fontsize=6.3, handletextpad=0.2, borderaxespad=0.1)
+ax.legend(loc='lower right', frameon=False, fontsize=7.0, handletextpad=0.2, borderaxespad=0.1)
 ax.grid(color=LIGHT, lw=0.6); ax.set_axisbelow(True)
 
 # C: breast measured vs predicted
@@ -64,7 +64,7 @@ ax.axhline(DEP_THRESH, color=MID, lw=0.7, ls=(0, (3, 2)))
 ax.set_xlim(lims); ax.set_ylim(lims[0], 1.05)
 ax.set_xlabel('Predicted gene effect (lasso)'); ax.set_ylabel('Measured gene effect')
 ax.set_title('C   Breast test lines', loc='left', fontsize=8)
-ax.legend(loc='upper left', frameon=False, fontsize=6.3, handletextpad=0.2, borderaxespad=0.1)
+ax.legend(loc='upper left', frameon=False, fontsize=7.0, handletextpad=0.2, borderaxespad=0.1)
 ax.grid(color=LIGHT, lw=0.6); ax.set_axisbelow(True)
 fig.savefig('figs/fig_interp.pdf'); fig.savefig('figs/fig_interp.png', dpi=200)
 print(pd.Series(lab).value_counts())
